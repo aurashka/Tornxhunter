@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3b82f6;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #1e3a8a;
+  --color-on-primary-container: #dbeafe;
+  --color-secondary: #0ea5e9;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #0c4a6e;
+  --color-on-secondary-container: #e0f2fe;
+  --color-surface: #0a0a0b;
+  --color-on-surface: #f0f0f2;
+  --color-surface-variant: #1c1c1e;
+  --color-on-surface-variant: #a1a1aa;
+  --color-outline: #27272a;
+  --color-error: #ef4444;
+  --color-success: #22c55e;
+  
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+  }
+}
+
+@layer components {
+  .m3-card {
+    @apply bg-white rounded-xl p-4 border border-outline/10 transition-all duration-200;
+  }
+  
+  /* In dark mode we want cards to be surface-variant */
+  .m3-card {
+    @apply bg-surface-variant rounded-xl p-4 border border-outline transition-all duration-200;
+  }
+  
+  .m3-button-filled {
+    @apply bg-primary text-on-primary px-6 py-2.5 rounded-full font-medium hover:shadow-md active:scale-95 transition-all;
+  }
+  
+  .m3-button-tonal {
+    @apply bg-secondary-container text-on-secondary-container px-6 py-2.5 rounded-full font-medium hover:shadow-sm active:scale-95 transition-all;
+  }
+  
+  .m3-input {
+    @apply bg-surface-variant border border-outline px-4 py-2 rounded-lg focus:border-primary focus:outline-none transition-all;
+  }
+
+  .flash-alert {
+    animation: flash 2s infinite;
+  }
+
+  @keyframes flash {
+    0%, 100% { background-color: rgba(239, 68, 68, 0.05); }
+    50% { background-color: rgba(239, 68, 68, 0.15); }
+  }
+}
